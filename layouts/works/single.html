@@ -9,15 +9,36 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{{ if .Title }}{{ .Title }} | {{ end }}{{ .Site.Title }}</title>
+    {{/* バンドル内に head.part を置くとここに丸ごと注入される（importmap・CSS・シェーダーなど自由） */}}
+    {{ with .Resources.GetMatch "head.part" }}{{ .Content | safeHTML }}{{ end }}
   </head>
   <body>
+    {{/* libs = ["p5@1.11.13", "p5.brush@1.1.4"] 形式。定義は data/libraries.toml。生 URL も可 */}}
+    {{ range .Params.libs }}
+      {{ if hasPrefix . "http" }}
+    <script src="{{ . }}"></script>
+      {{ else }}
+        {{ $parts := split . "@" }}
+        {{ if ne (len $parts) 2 }}{{ errorf "libs のエントリ %q は「名前@バージョン」形式か URL で書く（%s）" . $.File.Path }}{{ end }}
+        {{ $name := index $parts 0 }}
+        {{ $version := index $parts 1 }}
+        {{ $lib := index site.Data.libraries $name }}
+        {{ if not $lib }}{{ errorf "data/libraries.toml に %q がない（%s）" $name $.File.Path }}{{ end }}
+        {{ $entry := index $lib $version }}
+        {{ if not $entry }}{{ errorf "data/libraries.toml に %s のバージョン %q がない（%s）" $name $version $.File.Path }}{{ end }}
+    <script src="{{ $entry.src }}"{{ with $entry.integrity }} integrity="{{ . }}" crossorigin="anonymous" referrerpolicy="no-referrer"{{ end }}></script>
+      {{ end }}
+    {{ end }}
+    {{/* 旧方式（後方互換）: p5 = true / "1.9.0"。既存作品はこのまま動く */}}
     {{ if compare.Eq .Params.p5 true }}
     <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.5.0/p5.min.js" integrity="sha512-WJXVjqeINVpi5XXJ2jn0BSCfp0y80IKrYh731gLRnkAS9TKc5KNt/OfLtu+fCueqdWniouJ1ubM+VI/hbo7POQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
     {{ else if compare.Eq .Params.p5 "1.9.0" }}
     <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.0/p5.min.js" integrity="sha512-uaz5GpnQoE6t5echKlX8P52czvsIGgLPcvlzfvRubLZ1Hp8JemUDnbUiAahbVtPb+jUVrNETuXvAhDDF/N3M4w==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
     {{ end }}
-    {{ with .Params.script }}
-    <script defer src="{{.}}"></script>
+    {{/* module = true で type="module"（ES Modules 作品用）。scripts で複数ファイルも可 */}}
+    {{ with .Params.script }}<script {{ if $.Params.module }}type="module"{{ else }}defer{{ end }} src="{{ . }}"></script>
+    {{ end }}
+    {{ range .Params.scripts }}<script {{ if $.Params.module }}type="module"{{ else }}defer{{ end }} src="{{ . }}"></script>
     {{ end }}
   </body>
 </html>

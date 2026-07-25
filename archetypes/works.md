@@ -1,7 +1,7 @@
 ---
 title: "{{ replace .Name "-" " " | title }}"
 date: {{ .Date }}
-p5: true
+libs:
+  - p5@1.11.13
 script: "script.js"
 ---
-
