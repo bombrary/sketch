@@ -51,5 +51,25 @@
           };
         }
       );
+
+      # `nix run` で draft 込みの live server を起動する
+      apps = forEachSupportedSystem (
+        { pkgs }:
+        {
+          default = {
+            type = "app";
+            meta.description = "hugo server -D (draft も表示する live server)";
+            program = pkgs.lib.getExe (
+              pkgs.writeShellApplication {
+                name = "sketch-serve";
+                runtimeInputs = [ pkgs.hugo ];
+                text = ''
+                  exec hugo server -D -F --disableFastRender "$@"
+                '';
+              }
+            );
+          };
+        }
+      );
     };
 }
