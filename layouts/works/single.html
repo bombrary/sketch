@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="{{ .Site.LanguageCode | default "en" }}">
+<html lang="{{ .Site.Language.Locale | default "en" }}">
   <head>
     <link href="{{ relURL "css/style.css" }}" rel="stylesheet" />
     <link href="https://fonts.googleapis.com/css?family=M+PLUS+Rounded+1c" rel="stylesheet">
@@ -22,7 +22,7 @@
         {{ if ne (len $parts) 2 }}{{ errorf "libs のエントリ %q は「名前@バージョン」形式か URL で書く（%s）" . $.File.Path }}{{ end }}
         {{ $name := index $parts 0 }}
         {{ $version := index $parts 1 }}
-        {{ $lib := index site.Data.libraries $name }}
+        {{ $lib := index hugo.Data.libraries $name }}
         {{ if not $lib }}{{ errorf "data/libraries.toml に %q がない（%s）" $name $.File.Path }}{{ end }}
         {{ $entry := index $lib $version }}
         {{ if not $entry }}{{ errorf "data/libraries.toml に %s のバージョン %q がない（%s）" $name $version $.File.Path }}{{ end }}

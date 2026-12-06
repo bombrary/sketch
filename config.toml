@@ -1,5 +1,5 @@
 baseURL = 'https://bombrary.github.io/sketch/'
-languageCode = 'ja-jp'
+locale = 'ja-jp'
 title = 'Chanomic Sketch'
 [params]
   mainSections = ['posts']
