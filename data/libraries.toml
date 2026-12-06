@@ -1,0 +1,32 @@
+# 作品ページで読み込める外部ライブラリの定義。
+# フロントマターの libs に "名前@バージョン" で指定する。
+#   例: libs = ["p5@1.11.13", "p5.brush@1.1.4"]
+# 新しいライブラリやバージョンを使うときはここにエントリを足す。
+# integrity は SRI（sha512）。省略可だが CDN 改竄対策として付けるのを推奨。
+
+[p5."1.5.0"]
+src = "https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.5.0/p5.min.js"
+integrity = "sha512-WJXVjqeINVpi5XXJ2jn0BSCfp0y80IKrYh731gLRnkAS9TKc5KNt/OfLtu+fCueqdWniouJ1ubM+VI/hbo7POQ=="
+
+[p5."1.9.0"]
+src = "https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.0/p5.min.js"
+integrity = "sha512-uaz5GpnQoE6t5echKlX8P52czvsIGgLPcvlzfvRubLZ1Hp8JemUDnbUiAahbVtPb+jUVrNETuXvAhDDF/N3M4w=="
+
+[p5."1.11.13"]
+src = "https://cdn.jsdelivr.net/npm/p5@1.11.13/lib/p5.min.js"
+integrity = "sha512-b8J5nFYtXUiiPLfPrmY7MazI+vpftbpZyQX563xMG1kZJPtD9qmkTz68NQshhVHeygVUn8gJnqVypVspHlBDjA=="
+
+[p5."2.3.1"]
+src = "https://cdn.jsdelivr.net/npm/p5@2.3.1/lib/p5.min.js"
+integrity = "sha512-PxRjt6OVmBRiTQegWN46PbyFYd37HYqFuH5tl5EI1DKQTAQ7RR2NEdrl36OD+ym6r/GcbaHBgBjR2ZBfSzQDjA=="
+
+# p5.brush は世代の対応に注意:
+#   1.x 系 → p5 ^1.11.0 が必要（p5@1.11.13 と組み合わせる）
+#   2.x 系 → p5 ^2.2 が必要（p5@2.3.1 と組み合わせる）
+["p5.brush"."1.1.4"]
+src = "https://cdn.jsdelivr.net/npm/p5.brush@1.1.4/dist/p5.brush.js"
+integrity = "sha512-e5NVFnz11S4gpfXhukETyDJi6w6XT5mtMN5vwmASq1bR0LWuW6B4PDzZF9JbnHkMHV8d6UIaUKI/pWtLZaNnsg=="
+
+["p5.brush"."2.2.1"]
+src = "https://cdn.jsdelivr.net/npm/p5.brush@2.2.1/dist/p5.brush.js"
+integrity = "sha512-YyOgqk2iQbm7OHFJDHeP6zZZ5rs/BnjixPVc5Y4zc4MRte4je1dB66Fn5wisMOZdAlLjoxDLk9cRFPP9ziVajA=="
