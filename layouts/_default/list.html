@@ -13,14 +13,12 @@
       {{ if and (ne .Kind "taxonomy") (ne $Title "Works") }}
         {{ range $Pages }}
         <div class="relative w-full h-80 rounded-xl shadow-lg">
-          {{ with .Resources }}
-            {{ with .GetMatch "{cover.*,*.jpg,*.png,*.jpeg}" }}
-            <img class="relative w-full h-3/4 object-cover rounded-tl-xl rounded-tr-xl" src="{{ .Permalink }}">
-            {{ else }}
-            <div class="relative w-full bg-blue-100 h-3/4 object-cover rounded-tl-xl rounded-tr-xl flex items-center justify-center">
-              <span class="text-md text-gray-400">No Image</span>
-            </div>
-            {{ end }}
+          {{ with .Resources.GetMatch "{cover.*,*.jpg,*.png,*.jpeg}" }}
+          <img class="relative w-full h-3/4 object-cover rounded-tl-xl rounded-tr-xl" src="{{ .Permalink }}">
+          {{ else }}
+          <div class="relative w-full bg-blue-100 h-3/4 object-cover rounded-tl-xl rounded-tr-xl flex items-center justify-center">
+            <span class="text-md text-gray-400">No Image</span>
+          </div>
           {{ end }}
           <div class="flex flex-wrap items-center px-4 mt-3">
             <h2 class="text-gray-500 text-lg inset-0 hover:text-selected-text">
