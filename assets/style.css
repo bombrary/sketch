@@ -29,3 +29,42 @@
 p code {
   @apply px-1 py-0.5 m-1 bg-gray-500 text-gray-200;
 }
+
+/* 本文に見出し・表・番号リスト・箇条書き内の code を書いたとき用（Tailwind の preflight が素に戻すぶんを補う） */
+.markdown-container h2 {
+  @apply text-xl font-bold mt-10 mb-3;
+}
+
+.markdown-container h3 {
+  @apply text-lg font-bold mt-6 mb-2;
+}
+
+.markdown-container ol {
+  @apply list-inside mt-2;
+}
+
+.markdown-container ol li {
+  @apply list-decimal;
+}
+
+.markdown-container ul {
+  @apply mt-2;
+}
+
+.markdown-container table {
+  @apply border-collapse my-3;
+}
+
+.markdown-container th,
+.markdown-container td {
+  @apply border border-gray-300 px-3 py-1 text-left;
+}
+
+.markdown-container th {
+  @apply bg-gray-100 font-bold;
+}
+
+.markdown-container li code,
+.markdown-container td code {
+  @apply px-1 py-0.5 m-1 bg-gray-500 text-gray-200;
+}
