@@ -14,7 +14,11 @@
         {{ range $Pages }}
         <div class="relative w-full h-80 rounded-xl shadow-lg">
           {{ with .Resources.GetMatch "{cover.*,*.jpg,*.png,*.jpeg}" }}
-          <img class="relative w-full h-3/4 object-cover rounded-tl-xl rounded-tr-xl" src="{{ .Permalink }}">
+          {{ $src := .Permalink }}
+          {{ if eq .ResourceType "image" }}
+            {{ $src = (.Resize "800x jpg q85").Permalink }}
+          {{ end }}
+          <img class="relative w-full h-3/4 object-cover rounded-tl-xl rounded-tr-xl" src="{{ $src }}" loading="lazy">
           {{ else }}
           <div class="relative w-full bg-blue-100 h-3/4 object-cover rounded-tl-xl rounded-tr-xl flex items-center justify-center">
             <span class="text-md text-gray-400">No Image</span>
