@@ -1,0 +1,37 @@
+{{- /* Hugo 標準の RSS から、studies と、同じ名前の study がある works（埋め込み用のスケッチ）を除く */ -}}
+{{- $pages := cond .IsHome site.RegularPages (cond .IsSection .RegularPages .Pages) -}}
+{{- $limit := site.Config.Services.RSS.Limit -}}
+{{- $items := slice }}
+{{- range $pages }}
+  {{- $isStudy := eq .Section "studies" }}
+  {{- if eq .Section "works" }}
+    {{- with site.GetPage (printf "/studies/%s" .File.ContentBaseName) }}{{ $isStudy = true }}{{ end }}
+  {{- end }}
+  {{- if not $isStudy }}{{ $items = $items | append . }}{{ end }}
+{{- end }}
+{{- if ge $limit 1 }}{{ $items = first $limit $items }}{{ end -}}
+{{- printf "<?xml version=\"1.0\" encoding=\"utf-8\" standalone=\"yes\"?>" | safeHTML }}
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>{{ if eq .Title site.Title }}{{ site.Title }}{{ else }}{{ with .Title }}{{ . }} on {{ end }}{{ site.Title }}{{ end }}</title>
+    <link>{{ .Permalink }}</link>
+    <description>Recent content {{ if ne .Title site.Title }}{{ with .Title }}in {{ . }} {{ end }}{{ end }}on {{ site.Title }}</description>
+    <generator>Hugo</generator>
+    <language>{{ site.Language.Locale }}</language>
+    {{- with $items }}
+    <lastBuildDate>{{ (index (sort . "Lastmod" "desc") 0).Lastmod.Format "Mon, 02 Jan 2006 15:04:05 -0700" | safeHTML }}</lastBuildDate>
+    {{- end }}
+    {{- with .OutputFormats.Get "RSS" }}
+    {{ printf "<atom:link href=%q rel=\"self\" type=%q />" .Permalink .MediaType | safeHTML }}
+    {{- end }}
+    {{- range $items }}
+    <item>
+      <title>{{ .Title }}</title>
+      <link>{{ .Permalink }}</link>
+      <pubDate>{{ .PublishDate.Format "Mon, 02 Jan 2006 15:04:05 -0700" | safeHTML }}</pubDate>
+      <guid>{{ .Permalink }}</guid>
+      <description>{{ .Summary | transform.XMLEscape | safeHTML }}</description>
+    </item>
+    {{- end }}
+  </channel>
+</rss>
