@@ -1,0 +1,22 @@
+{{ define "main" }}
+<article>
+  <section>
+    <h1 class="text-3xl font-bold">{{ .Title }}</h1>
+    {{ with .Content }}<div class="markdown-container">{{ . }}</div>{{ end }}
+    <ul class="mt-8 divide-y divide-gray-200">
+      {{ range .Pages }}
+      <li>
+        <a class="block py-4 hover:bg-gray-50" href="{{ .Permalink }}">
+          <div class="flex items-baseline gap-3">
+            <span class="text-lg text-gray-700">{{ .Title }}</span>
+            {{ with .Params.series }}<span class="text-xs text-white bg-gray-400 px-2 py-0.5">{{ . }}</span>{{ end }}
+            <time class="ml-auto text-sm text-gray-400 whitespace-nowrap" datetime="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}">{{ .Date.Format "2006-01-02" }}</time>
+          </div>
+          {{ with .Description }}<p class="mt-1 text-sm text-gray-500">{{ . }}</p>{{ end }}
+        </a>
+      </li>
+      {{ end }}
+    </ul>
+  </section>
+</article>
+{{ end }}
