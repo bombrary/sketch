@@ -4,7 +4,7 @@
     <h1 class="text-3xl font-bold">{{ .Title }}</h1>
     {{ with .Content }}<div class="markdown-container">{{ . }}</div>{{ end }}
     <ul class="mt-8 divide-y divide-gray-200">
-      {{ range .Pages }}
+      {{ range .Pages.ByDate.Reverse }}
       <li>
         <a class="block py-4 hover:bg-gray-50" href="{{ .Permalink }}">
           <div class="flex items-baseline gap-3">
